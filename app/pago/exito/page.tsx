@@ -20,11 +20,13 @@ function ExitoContent() {
   const monto = (confirmacion.fase === 'aprobado' && confirmacion.monto) || searchParams.get('monto');
   const metodoPago = tokenWs ? 'Webpay Plus' : 'Mercado Pago';
 
-  const { limpiarCarrito } = usarCarrito();
+  const { limpiarCarrito, carritoCargado } = usarCarrito();
   const carritoYaLimpiado = useRef(false);
 
   useEffect(() => {
-    if (!aprobado) return;
+    // Esperar a que termine la carga inicial del carrito: si se limpia antes,
+    // la carga posterior desde la nube lo vuelve a llenar.
+    if (!aprobado || !carritoCargado) return;
 
     if (limpiarCarrito && !carritoYaLimpiado.current) {
       limpiarCarrito();
@@ -32,7 +34,7 @@ function ExitoContent() {
     }
     sessionStorage.removeItem('sumate_reserva_activa');
     sessionStorage.removeItem('sumate_checkout_borrador');
-  }, [aprobado, limpiarCarrito]);
+  }, [aprobado, carritoCargado, limpiarCarrito]);
 
   const formatearPrecio = (valor: string | null) => {
     if (!valor) return '';

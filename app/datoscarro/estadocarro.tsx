@@ -252,10 +252,22 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
 
   const limpiarCarrito = async () => {
     setCarrito([])
-    if (userId) {
-      await supabase.from('carrito').delete().eq('user_id', userId)
-    } else {
-      guardarCarritoLocal([])
+    // Se limpia todo el almacenamiento local, sea invitado o logueado
+    try {
+      localStorage.removeItem('carrito_invitado')
+      localStorage.setItem(CLAVE_ESPEJO, '[]')
+    } catch {}
+
+    // El userId del estado puede estar aún en null justo después de volver de la
+    // pasarela (recarga completa): se consulta la sesión real para borrar en la nube.
+    let uid = userIdRef.current
+    if (!uid) {
+      const { data: { session } } = await supabase.auth.getSession()
+      uid = session?.user?.id || null
+    }
+    if (uid) {
+      const { error } = await supabase.from('carrito').delete().eq('user_id', uid)
+      if (error) console.error('Error al vaciar el carrito en la nube:', error)
     }
   }
 
