@@ -31,12 +31,12 @@ Eres el Asistente Operativo interno de **GrowderWeb** (Administración y Bodega 
 
 const PRESET_CONOCIMIENTO_BACKOFFICE = `
 === 🛠️ GUÍA DEL BACKOFFICE DE GROWDERWEB ===
-Roles: **1 = Administrador** (acceso total), **2 = Editor / Bodeguero** (productos, pedidos y bodega), **3 = Cliente** (sin acceso al backoffice). Solo el Administrador puede cambiar roles.
+Roles: **1 = Administrador** (acceso total), **2 = Editor** (solo añadir productos, editar precios y descripciones y actualizar el inventario en /admin), **3 = Cliente** (sin acceso al backoffice). Solo el Administrador puede cambiar roles.
 Los paneles /admin y /bodega solo se ven en escritorio (pantalla ≥ 1024px).
 
 **Panel /admin (pestañas):**
-- **Inventario en tiempo real:** lista de productos con foto, precio y stock. Botones *Editar* y *Quitar* (pide confirmación). Stock crítico se marca en rojo.
-- **Agregar Producto:** completar nombre, descripción, precio (CLP neto, sin IVA: el IVA 19% se suma al pagar), cantidad, categoría (si no existe se crea al escribirla) y hasta 3 fotos. Las fotos se comprimen solas a WebP (máx. 1000px). Se guarda con el botón del formulario.
+- **Inventario en tiempo real:** lista de productos con foto, precio y stock. Botones *Editar* y *Desactivar* (pide confirmación). Los productos no se borran: uno desactivado se oculta de la tienda y se recupera con *Reactivar*. Stock crítico se marca en rojo.
+- **Agregar Producto:** completar nombre, descripción, precio (CLP con IVA incluido), cantidad, categoría (si no existe se crea al escribirla) y hasta 3 fotos. Las fotos se comprimen solas a WebP (máx. 1000px). Se guarda con el botón del formulario.
 - **Gestión de Roles:** lista de usuarios; se cambia el rol con el selector y se puede suspender/activar una cuenta (al suspender vuelve a rol 3).
 - **Gestión de Pedidos:** abrir un pedido muestra su detalle; se cambia el estado, se asigna empresa de transporte y número de guía y hay botón directo a WhatsApp del cliente.
 - **Gestión de IA (menú superior):** /admin/chatbot, donde se editan las directrices del bot (cliente / interno) y se suben documentos PDF/TXT de conocimiento.
@@ -51,7 +51,7 @@ Los paneles /admin y /bodega solo se ven en escritorio (pantalla ≥ 1024px).
 const PRESET_CONOCIMIENTO_WEB = `
 === 🌐 CONOCIMIENTO BASE POR DEFECTO DE LA WEB (PRESET SUMATECL) ===
 - **Despachos y Envíos:** Costo fijo de **$2.650 CLP** a todo Chile continental. No menciones empresas de transporte específicas: el despacho lo coordina SuMateCL. El plazo estimado de preparación es de 24 a 48 horas hábiles y la entrega toma entre 2 a 5 días hábiles según la región.
-- **Precios e Impuestos:** Todos los precios publicados en la web están en Pesos Chilenos (CLP) y son **precios netos (sin IVA)**: el **IVA (19%)** se suma al calcular el total al pagar, junto con el despacho. El resumen de compra muestra subtotal, IVA, despacho y total.
+- **Precios e Impuestos:** Todos los precios publicados en la web están en Pesos Chilenos (CLP) e **incluyen IVA (19%)**.
 - **Medios de Pago:** Aceptamos tarjetas de débito, crédito (vía Webpay Plus) y transferencia bancaria directa.
 - **Seguimiento de Compras:** Todo pedido genera un código único con formato **SM-XXXXXX**. El cliente puede ver el detalle completo en la sección [Mis Compras](/mis-compras).
 - **Garantía y Devoluciones:** Si un producto llega con fallas de fábrica o daños de transporte, el cliente puede reportarlo dentro de los primeros 10 días desde la recepción para gestionar cambio o reembolso.
@@ -62,7 +62,9 @@ const ESTADOS_PEDIDO = [
     'pendiente', 'pagado', 'preparando', 'en transporte', 'en despacho', 'recibido',
     'problema stock', 'entrega fallida', 'cancelado', 'rechazado',
 ] as const;
-const NOMBRE_ROL: Record<number, string> = { 1: 'Administrador', 2: 'Editor / Bodeguero', 3: 'Cliente' };
+const NOMBRE_ROL: Record<number, string> = { 1: 'Administrador', 2: 'Editor', 3: 'Cliente' };
+const REGLA_EDITOR = `
+6. PERMISOS DEL EDITOR: este usuario solo puede añadir productos, editar precios y descripciones y actualizar el inventario. No gestiona pedidos, despachos, clientes, roles, bodega, incidencias ni la configuración del bot, y no desactiva ni reactiva productos. Ante esas solicitudes, aunque la guía las describa, indica que debe pedirlas a un Administrador y no expliques los pasos.`;
 const RE_CONFIRMACION = /^\s*(s[ií]|confirm\w*|ok|dale|adelante|hazlo|procede|de acuerdo)\b/i;
 
 // Textos cortos que vienen por defecto en el placeholder de la UI
@@ -176,7 +178,7 @@ export async function POST(req: Request) {
         const bloqueConocimientoCliente = tieneDocumentosCargados
             ? `\n\n=== 📚 BASE DE CONOCIMIENTO OFICIAL (DOCUMENTOS CARGADOS EN CEREBRO DE IA) ===\nUsa prioritariamente esta información cargada por el administrador para responder:\n` +
             docs.map(d => `### ${d.titulo}\n${d.contenido}`).join('\n\n') +
-            `\n\n(Datos complementarios de respaldo: Envío estándar $2.650 CLP, los precios son netos y el IVA 19% se suma al pagar, sección de pedidos en /mis-compras).`
+            `\n\n(Datos complementarios de respaldo: Envío estándar $2.650 CLP, precios incluyen IVA 19%, sección de pedidos en /mis-compras).`
             : `\n\n${PRESET_CONOCIMIENTO_WEB}`;
 
         // En backoffice la guía operativa va siempre; los documentos cargados se agregan como apoyo
@@ -237,7 +239,7 @@ Usuario actual: **${NOMBRE_ROL[rolId] ?? 'Desconocido'}** (rol_id ${rolId}).
 2. VERACIDAD: No inventes datos. Para stock, precios, pedidos o usuarios usa SIEMPRE las herramientas.
 3. ACCIONES QUE MODIFICAN DATOS (crear/editar producto, cambiar estado de pedido, cambiar rol): llama a la herramienta; la primera vez devolverá "ACCIÓN PENDIENTE DE CONFIRMACIÓN". Entonces muestra al usuario un resumen exacto de lo que harás y pregunta "¿Confirmas?". Solo cuando el usuario responda con un "sí" / "confirmo" corto, vuelve a llamar la herramienta con exactamente los mismos datos. Nunca asumas la confirmación.
 4. LÍMITES: No puedes eliminar productos, pedidos ni usuarios, ni subir fotos. En esos casos guía paso a paso dentro del panel. Los cambios de rol solo los puede hacer un Administrador.
-5. Informa el resultado de cada herramienta tal cual, sin adornarlo.`;
+5. Informa el resultado de cada herramienta tal cual, sin adornarlo.${rolId === 2 ? REGLA_EDITOR : ''}`;
 
         const candadoTematico = modoBackoffice ? candadoBackoffice : `
 === 🛡️ REGLAS DE EXCLUSIVIDAD DE DOMINIO Y CORDIALIDAD ===
@@ -315,12 +317,12 @@ Usuario actual: **${NOMBRE_ROL[rolId] ?? 'Desconocido'}** (rol_id ${rolId}).
                     const codigo = limpio.startsWith('SM-') ? limpio : `SM-${limpio}`;
                     const { data: p } = await supabase
                         .from('pedidos')
-                        .select('codigo_pedido, estado, nombre_cliente, email_cliente, telefono_cliente, region, comuna, direccion, depto, instrucciones, notas_despacho, metodo_pago, total, empresa_transporte, numero_seguimiento, items, created_at')
+                        .select('codigo_pedido, estado, nombre_cliente, email_cliente, telefono_cliente, region, comuna, direccion, metodo_pago, total, empresa_transporte, numero_seguimiento, items, created_at')
                         .eq('codigo_pedido', codigo)
                         .maybeSingle();
                     if (!p) return `No existe el pedido ${codigo}.`;
                     const items = Array.isArray(p.items) ? p.items.map((i: any) => `${i.cantidad}× ${i.nombre}`).join(', ') : 'sin detalle';
-                    return `Pedido ${p.codigo_pedido} | estado: ${p.estado} | cliente: ${p.nombre_cliente} (${p.email_cliente}, ${p.telefono_cliente}) | destino: ${p.direccion}, ${p.comuna}, ${p.region} | pago: ${p.metodo_pago} | total: $${Number(p.total).toLocaleString('es-CL')} | transporte: ${p.empresa_transporte || '—'} | guía: ${p.numero_seguimiento || '—'} | indicaciones del cliente: ${p.instrucciones || '—'} | notas de despacho: ${p.notas_despacho || '—'} | productos: ${items}`;
+                    return `Pedido ${p.codigo_pedido} | estado: ${p.estado} | cliente: ${p.nombre_cliente} (${p.email_cliente}, ${p.telefono_cliente}) | destino: ${p.direccion}, ${p.comuna}, ${p.region} | pago: ${p.metodo_pago} | total: $${Number(p.total).toLocaleString('es-CL')} | transporte: ${p.empresa_transporte || '—'} | guía: ${p.numero_seguimiento || '—'} | productos: ${items}`;
                 },
             }),
 
@@ -346,6 +348,8 @@ Usuario actual: **${NOMBRE_ROL[rolId] ?? 'Desconocido'}** (rol_id ${rolId}).
                     activo: z.boolean().optional(),
                 }),
                 execute: async ({ idproducto, precio, cantidad, activo }) => {
+                    if (activo !== undefined && rolId !== 1) return 'Permiso denegado: solo un Administrador puede activar o desactivar productos.';
+
                     const cambios: Record<string, unknown> = {};
                     if (precio !== undefined) cambios.precio = precio;
                     if (cantidad !== undefined) cambios.cantidad = cantidad;
@@ -411,7 +415,7 @@ Usuario actual: **${NOMBRE_ROL[rolId] ?? 'Desconocido'}** (rol_id ${rolId}).
             }),
 
             cambiarRolUsuario: tool({
-                description: 'Cambia el rol de un usuario por su correo (1 Administrador, 2 Editor/Bodeguero, 3 Cliente). Solo Administradores. Requiere confirmación.',
+                description: 'Cambia el rol de un usuario por su correo (1 Administrador, 2 Editor, 3 Cliente). Solo Administradores. Requiere confirmación.',
                 inputSchema: z.object({ email: z.string().email(), rolId: z.number().int().min(1).max(3) }),
                 execute: async ({ email, rolId: nuevoRol }) => {
                     if (rolId !== 1) return 'Permiso denegado: solo un Administrador puede cambiar roles.';
@@ -428,6 +432,14 @@ Usuario actual: **${NOMBRE_ROL[rolId] ?? 'Desconocido'}** (rol_id ${rolId}).
             }),
         };
 
+        // El Editor solo recibe las herramientas de productos: las demas no existen para el modelo
+        const herramientasEditor = {
+            buscarProductos: toolsBackoffice.buscarProductos,
+            crearProducto: toolsBackoffice.crearProducto,
+            actualizarProducto: toolsBackoffice.actualizarProducto,
+        };
+        const herramientasEquipo = rolId === 1 ? toolsBackoffice : herramientasEditor;
+
         console.log(
             `👉 [+${Date.now() - inicio}ms] Contexto: ${modoBackoffice ? 'BACKOFFICE' : 'CLIENTE'} | Modo Identidad: ${tienePersonalidadCustom ? 'CEREBRO_IA' : 'PRESET_DEFAULT'} | ` +
             `Modo Conocimiento: ${tieneDocumentosCargados ? `CEREBRO_IA (${docs.length} docs)` : 'PRESET_DEFAULT'}`
@@ -439,7 +451,7 @@ Usuario actual: **${NOMBRE_ROL[rolId] ?? 'Desconocido'}** (rol_id ${rolId}).
             temperature: config?.temperatura ? Number(config.temperatura) : 0.5,
             maxOutputTokens: modoBackoffice ? 800 : 550,
             messages: mensajesNormalizados as any,
-            tools: modoBackoffice ? toolsBackoffice : !codigoDetectado && !consultaCatalogo ? tools : undefined,
+            tools: modoBackoffice ? herramientasEquipo : !codigoDetectado && !consultaCatalogo ? tools : undefined,
             stopWhen: stepCountIs(modoBackoffice ? 6 : 5),
             onFinish: async ({ text }) => {
                 if (conversacionId && text) {
