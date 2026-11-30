@@ -18,6 +18,7 @@ interface ContextoCarritoTipo {
   eliminarDelCarrito: (id: string) => void
   actualizarCantidad?: (id: string, delta: number) => void
   limpiarCarrito?: () => void
+  carritoCargado: boolean
   carritoAbierto: boolean
   setCarritoAbierto: (abierto: boolean) => void
   total: number
@@ -30,6 +31,7 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
   const [carritoAbierto, setCarritoAbierto] = useState(false)
   const [userId, setUserId] = useState<string | null>(null)
   const userIdRef = useRef<string | null>(null)
+  const [carritoCargado, setCarritoCargado] = useState(false)
 
   // ==========================================
   // 1. SINCRONIZACIÓN INICIAL Y DE SESIÓN
@@ -41,11 +43,15 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
       userIdRef.current = uid
       setUserId(uid)
 
-      if (uid) {
-        await cargarCarritoNube(uid)
-        await fusionarCarritoLocalNube(uid)
-      } else {
-        cargarCarritoLocal()
+      try {
+        if (uid) {
+          await cargarCarritoNube(uid)
+          await fusionarCarritoLocalNube(uid)
+        } else {
+          cargarCarritoLocal()
+        }
+      } finally {
+        setCarritoCargado(true)
       }
     }
 
@@ -229,7 +235,8 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
         eliminarDelCarrito,
         actualizarCantidad,
         limpiarCarrito,
-        carritoAbierto, 
+        carritoCargado,
+        carritoAbierto,
         setCarritoAbierto, 
         total 
       }}

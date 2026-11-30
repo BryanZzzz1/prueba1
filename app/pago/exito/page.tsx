@@ -31,6 +31,7 @@ function ExitoContent() {
       carritoYaLimpiado.current = true;
     }
     sessionStorage.removeItem('sumate_reserva_activa');
+    sessionStorage.removeItem('sumate_checkout_borrador');
   }, [aprobado, limpiarCarrito]);
 
   const formatearPrecio = (valor: string | null) => {
