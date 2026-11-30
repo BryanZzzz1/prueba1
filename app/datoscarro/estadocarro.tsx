@@ -189,6 +189,8 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
         idproducto: producto.id,
         nombre: producto.nombre,
         precio: producto.precio,
+        // La columna "descripcion" de la tabla carrito es NOT NULL
+        descripcion: (producto as { descripcion?: string }).descripcion ?? '',
         cantidad: cantidad
       })
       if (error) console.error('Error al guardar en carrito en la nube:', error)
