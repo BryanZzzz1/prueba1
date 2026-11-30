@@ -181,8 +181,11 @@ function ConfirmacionPagoContent() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       if (!montado) return;
+      // Al volver a la pestaña puede llegar un evento con sesión nula transitoria:
+      // solo se considera cierre de sesión real el evento SIGNED_OUT.
+      if (!session?.user && event !== 'SIGNED_OUT') return;
       if (session?.user) {
         setEstaAutenticado(true);
         if (session.user.email) setEmail(session.user.email);

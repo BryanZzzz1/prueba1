@@ -1,5 +1,5 @@
 'use client'
-import { createContext, useContext, useState, ReactNode, useEffect } from 'react'
+import { createContext, useContext, useState, ReactNode, useEffect, useRef } from 'react'
 // AJUSTA ESTA RUTA según dónde tengas exportado tu cliente de Supabase en Next.js
 import { supabase } from '@/src/lib/supabase'
 import { obtenerFotosProductos } from '@/src/lib/imagenesProducto'
@@ -29,6 +29,7 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
   const [carrito, setCarrito] = useState<ItemCarrito[]>([])
   const [carritoAbierto, setCarritoAbierto] = useState(false)
   const [userId, setUserId] = useState<string | null>(null)
+  const userIdRef = useRef<string | null>(null)
 
   // ==========================================
   // 1. SINCRONIZACIÓN INICIAL Y DE SESIÓN
@@ -37,8 +38,9 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
     const initSession = async () => {
       const { data: { session } } = await supabase.auth.getSession()
       const uid = session?.user?.id || null
+      userIdRef.current = uid
       setUserId(uid)
-      
+
       if (uid) {
         await cargarCarritoNube(uid)
         await fusionarCarritoLocalNube(uid)
@@ -50,16 +52,33 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
     initSession()
 
     // Escuchar cuando el usuario inicia o cierra sesión en tiempo real
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+    // OJO: Supabase emite SIGNED_IN cada vez que la pestaña recupera el foco (y
+    // TOKEN_REFRESHED al renovar el token). Si recargamos el carrito en cada uno
+    // de esos eventos, una consulta con token a medio renovar devuelve [] por RLS
+    // y el carrito "se vacía". Solo reaccionamos cuando el usuario realmente cambia.
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       const uid = session?.user?.id || null
-      setUserId(uid)
-      
-      if (event === 'SIGNED_IN' && uid) {
-        await fusionarCarritoLocalNube(uid)
-        await cargarCarritoNube(uid)
-      } else if (event === 'SIGNED_OUT') {
+
+      if (event === 'SIGNED_OUT') {
+        userIdRef.current = null
+        setUserId(null)
         setCarrito([])
         localStorage.removeItem('carrito_invitado')
+        return
+      }
+
+      // Eventos que no implican cambio de usuario: ignorar
+      if (!uid || uid === userIdRef.current) return
+
+      userIdRef.current = uid
+      setUserId(uid)
+
+      if (event === 'SIGNED_IN') {
+        // Diferido: no se deben hacer llamadas a supabase dentro del callback (deadlock)
+        setTimeout(async () => {
+          await fusionarCarritoLocalNube(uid)
+          await cargarCarritoNube(uid)
+        }, 0)
       }
     })
 
