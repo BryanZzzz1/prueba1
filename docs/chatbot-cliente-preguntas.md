@@ -4,7 +4,7 @@ Fuente única: `src/lib/chatbot/faqCliente.json`. Este archivo se generó a part
 
 ## Mensaje cuando no sabe responder
 
-> No puedo responderte esa pregunta con la información que tengo disponible, y prefiero no darte un dato equivocado. 🧉 Lo que sí puedo hacer es ayudarte con: productos y stock, precios, envíos y plazos, medios de pago, seguimiento de tus compras (con tu código SM-XXXXXX) y cuidado de tu mate. Si necesitas una respuesta más específica, el equipo de SuMateCL puede ayudarte directamente. ¿Quieres que te ayude con alguno de esos temas?
+> No puedo responderte esa pregunta con la información que tengo disponible, y prefiero no darte un dato equivocado. 🧉 Lo que sí puedo hacer es ayudarte con: productos y stock, precios, envíos y plazos, medios de pago, seguimiento de tus compras (con tu código SM-XXXXXX), devoluciones y cuidado de tu mate. Si necesitas una respuesta más específica, escríbele al equipo de SuMateCL a growderinc@gmail.com y te ayudarán directamente. ¿Quieres que te ayude con alguno de esos temas?
 
 ## Mensaje cuando piden datos de otros clientes
 
@@ -27,13 +27,13 @@ Sí, despachamos a todo Chile continental con una tarifa fija de $2.650 CLP. Al 
 El despacho lo coordina SuMateCL. Cuando tu pedido ingresa a distribución, el número de seguimiento aparece en tu pedido de Mis Compras si corresponde.
 
 **¿Puedo retirar en tienda?**  
-No tengo información confirmada sobre retiro en tienda. Te recomiendo consultarlo directamente con el equipo de SuMateCL.
+No tengo información confirmada sobre retiro en tienda. Te recomiendo consultarlo directamente con el equipo de SuMateCL (growderinc@gmail.com).
 
 **¿Envían al extranjero?**  
 Por ahora el despacho es a todo Chile continental. No tengo información sobre envíos al extranjero.
 
 **¿Puedo cambiar la dirección después de pagar?**  
-Una vez pagado el pedido no puedo modificar la dirección desde aquí. Contacta cuanto antes al equipo de SuMateCL indicando tu código SM-XXXXXX para ver si aún es posible.
+Una vez pagado el pedido no puedo modificar la dirección desde aquí. Contacta cuanto antes al equipo de SuMateCL (growderinc@gmail.com) indicando tu código SM-XXXXXX para ver si aún es posible.
 
 **¿Qué pasa si no estoy cuando llega el repartidor?**  
 Si el repartidor no logra entregar, el pedido pasa a 'entrega fallida'. Se hace un nuevo intento en la próxima jornada de reparto; si tampoco hay nadie, hay que coordinar un nuevo envío con costo o retirar el pedido en tienda. Puedes dejar instrucciones de entrega al comprar.
@@ -56,13 +56,13 @@ En la web los pagos se hacen con Webpay Plus o Mercado Pago. No tengo informaci�
 Sí. El pago se realiza dentro de las plataformas Webpay Plus o Mercado Pago; SuMateCL no ve ni guarda los datos de tu tarjeta.
 
 **Me cobraron pero no veo mi pedido**  
-Revisa [Mis Compras](/mis-compras) con la misma cuenta con la que compraste. Si pagaste y el pedido no aparece o sigue 'pendiente', contacta al equipo de SuMateCL con tu código SM-XXXXXX o el comprobante de pago para que lo verifiquen.
+Revisa [Mis Compras](/mis-compras) con la misma cuenta con la que compraste. Si pagaste y el pedido no aparece o sigue 'pendiente', contacta al equipo de SuMateCL (growderinc@gmail.com) con tu código SM-XXXXXX o el comprobante de pago para que lo verifiquen.
 
 **Mi pago fue rechazado, ¿qué hago?**  
 Puede deberse a datos de la tarjeta, límite o validación del banco. Puedes volver a intentarlo, probar con otra tarjeta o cambiar de pasarela. Un pedido rechazado no genera cobro.
 
 **¿Emiten boleta o factura?**  
-No tengo información confirmada sobre boleta o factura. Consúltalo con el equipo de SuMateCL antes o después de comprar.
+No tengo información confirmada sobre boleta o factura. Consúltalo con el equipo de SuMateCL (growderinc@gmail.com) antes o después de comprar.
 
 ### Compra y cuenta
 
@@ -90,13 +90,13 @@ Sí. En [Mis Compras](/mis-compras) cada pedido tiene el botón 'Volver a compra
 Entra a [Mis Compras](/mis-compras) o escríbeme tu código SM-XXXXXX con la sesión iniciada y te muestro su estado.
 
 **¿Qué significa cada estado?**  
-Pendiente: esperando el pago. Pagado: pago confirmado. Preparando: estamos embalando tu pedido. En transporte: ingresó a distribución. En despacho: salió a reparto. Recibido: fue entregado. Problema de stock, entrega fallida, cancelado o rechazado son excepciones; si ves una, el equipo puede ayudarte.
+Tu pedido pasa por: Recibido (pago confirmado), En preparación (estamos embalando tu pedido), Despachado (ingresó a distribución y salió a reparto) y Entregado. Pendiente significa que aún falta el pago. Problema de stock, entrega fallida, cancelado o rechazado son excepciones; si ves una, escríbele al equipo de SuMateCL (growderinc@gmail.com).
 
 **¿Qué pasa si hay problema de stock?**  
 Si una unidad se agotó casi al mismo tiempo que tu compra, el equipo revisa tu pedido y se comunica contigo para ofrecerte una solución.
 
 **¿Puedo cancelar mi pedido?**  
-Desde [Mis Compras](/mis-compras) puedes cancelar un pedido y sus unidades vuelven al stock. Si ya fue pagado o está en preparación, escríbele cuanto antes al equipo de SuMateCL con tu código.
+Desde [Mis Compras](/mis-compras) puedes cancelar un pedido y sus unidades vuelven al stock. Si ya fue pagado o está en preparación, escríbele cuanto antes al equipo de SuMateCL (growderinc@gmail.com) con tu código.
 
 **¿Puedo quitar compras antiguas de mi historial?**  
 Sí, las compras canceladas, rechazadas o sin completar se pueden quitar desde Mis Compras. Las pagadas no.
@@ -107,16 +107,19 @@ No. Solo puedo mostrarte tus propios pedidos con tu sesión iniciada. Por privac
 **Quiero ver mi pedido pero no inicié sesión**  
 Para consultar un pedido necesito que inicies sesión: [Iniciar sesión](/login).
 
-### Garantía, cambios y devoluciones
+### Cambios, devoluciones y reembolsos
 
 **Mi producto llegó dañado o con fallas**  
-Lamento el inconveniente. Si llega con fallas de fábrica o daños de transporte, puedes reportarlo dentro de los primeros 10 días desde la recepción para gestionar un cambio o reembolso. Ten a mano tu código SM-XXXXXX y fotos del producto.
+Lamento el inconveniente. Si el producto llega con fallas o hay algún problema con tu pedido, puedes pedir la devolución del producto o la devolución del dinero. Escríbenos a growderinc@gmail.com con tu número de pedido (SM-XXXXXX) y el motivo.
+
+**¿Cómo pido una devolución o reembolso?**  
+Escríbenos a growderinc@gmail.com con tu número de pedido y el motivo. Puedes pedir la devolución del producto o la devolución del dinero. Esto no limita los derechos que la ley chilena te otorga como consumidor.
+
+**¿Cuánto demora el reembolso?**  
+El reembolso se realiza en un plazo máximo de 15 días hábiles, a la misma cuenta o medio de pago con el que se hizo la compra.
 
 **¿Puedo devolver un producto si no me gustó?**  
-La política que tengo cubre fallas de fábrica y daños de transporte (10 días desde la recepción). Para otros casos, consulta con el equipo de SuMateCL.
-
-**¿Cómo pido un reembolso?**  
-Reporta el problema dentro de los 10 días desde la recepción, indicando tu código SM-XXXXXX. El equipo evaluará el cambio o reembolso.
+Los Términos y Condiciones cubren devoluciones cuando el producto llega con fallas o hay un problema con el pedido. Para otros casos, consulta al equipo de SuMateCL (growderinc@gmail.com). Tus derechos como consumidor según la ley chilena siempre se mantienen.
 
 ### Productos y cuidado del mate
 
@@ -139,7 +142,27 @@ No. Los mates de acero inoxidable, vidrio o cerámica no requieren curado.
 Después de usarlo, vacía la yerba, enjuágalo con agua y déjalo secar bien boca abajo. No lo guardes húmedo ni con yerba dentro.
 
 **¿Hay productos personalizados?**  
-No tengo información sobre productos personalizados. Consulta con el equipo de SuMateCL.
+No tengo información sobre productos personalizados. Consulta con el equipo de SuMateCL (growderinc@gmail.com).
+
+### Términos, privacidad y contacto
+
+**¿Dónde veo los Términos y Condiciones?**  
+Puedes leerlos completos en [Términos y Condiciones](/terminos), también disponibles en el pie de página de la tienda.
+
+**¿Cómo los contacto?**  
+Escríbenos a growderinc@gmail.com para consultas, reclamos, devoluciones o reembolsos. Indica tu número de pedido (SM-XXXXXX) si se trata de una compra.
+
+**¿Qué hacen con mis datos?**  
+Usamos tus datos (nombre, correo, dirección e historial de compras) solo para gestionar tu cuenta, procesar tus pedidos y atenderte. No vendemos tus datos. Puedes solicitar verlos, corregirlos o eliminarlos escribiendo a growderinc@gmail.com.
+
+**¿Es una tienda real? ¿Se cobran las compras?**  
+SuMateCL es un proyecto académico desarrollado por el equipo GROWDER (Duoc UC, Portafolio de Título). Los pagos funcionan en modo de prueba, por lo que no se realizan cobros ni ventas reales, y los términos tienen fines demostrativos.
+
+**¿Puedo confiar en lo que dice el asistente?**  
+Mis respuestas son de orientación: los precios, el stock y las condiciones válidos son los que se muestran en la tienda al momento de comprar. Por favor, no compartas en el chat contraseñas ni datos de tu tarjeta.
+
+**¿Dónde puedo reclamar?**  
+Para consultas o reclamos escríbenos a growderinc@gmail.com. Los términos se rigen por las leyes de Chile y no limitan tus derechos como consumidor.
 
 ## Lo que NO puede hacer
 
@@ -150,3 +173,4 @@ No tengo información sobre productos personalizados. Consulta con el equipo de 
 - Temas ajenos a la tienda (matemáticas, política, programación, recetas, chistes, etc.).
 - Boleta/factura, retiro en tienda, personalización y envíos al extranjero: no hay información confirmada, deriva al equipo.
 - Dar consejos médicos, legales o financieros.
+- Pedir contraseñas o datos de tarjeta: el bot recuerda que no se deben compartir en el chat.
