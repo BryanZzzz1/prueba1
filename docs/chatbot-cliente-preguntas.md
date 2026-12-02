@@ -73,7 +73,7 @@ Sí. Para confirmar un pedido debes iniciar sesión o crear una cuenta; así pue
 Agrega el producto al carrito, abre el carrito y avanza a la confirmación. Completa tus datos de envío, elige Webpay Plus o Mercado Pago y paga.
 
 **¿Por qué el pedido se canceló solo?**  
-Al iniciar el pago, las unidades se reservan por un tiempo limitado (5 minutos). Si el pago no se completa en ese plazo, el pedido se cancela automáticamente y las unidades vuelven al stock. Puedes volver a comprar si aún hay disponibilidad.
+Al iniciar el pago, las unidades se reservan por un tiempo limitado (6 minutos). Si el pago no se completa en ese plazo, el pedido se cancela automáticamente y las unidades vuelven al stock. Puedes volver a comprar si aún hay disponibilidad.
 
 **¿Se guarda mi carrito?**  
 Sí, si tienes sesión iniciada tu carrito queda guardado en tu cuenta.

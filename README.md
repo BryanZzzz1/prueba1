@@ -135,7 +135,7 @@ docs/                        Documentación adicional
 4. Un pago aprobado pasa el pedido a `pagado`, vacía el carrito y envía el correo de confirmación.
 5. Bodega lo avanza: `preparando` → `en transporte` → `en despacho` → `recibido`.
 
-Estados adicionales: `problema stock`, `entrega fallida`, `cancelado` y `rechazado`. Un pedido `pendiente` por más de 5 minutos se cancela solo y libera el stock.
+Estados adicionales: `problema stock`, `entrega fallida`, `cancelado` y `rechazado`. Un pedido `pendiente` por más de 6 minutos se cancela solo y libera el stock.
 
 ## Chatbot
 
